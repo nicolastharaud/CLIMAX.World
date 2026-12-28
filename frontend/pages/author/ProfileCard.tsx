@@ -1,8 +1,7 @@
-﻿import { Linkedin, Palette, Github, MapPin } from 'lucide-react'
+import { Linkedin, Palette, Github, MapPin } from 'lucide-react'
 import { PROFILE } from './data'
 import photo from '../../assets/photo_profil2.jpg'
 
-const LINK_ICONS = [Linkedin, Palette, Github] as const
 
 /** Left-hand profile card: orange band behind photo, links below on card. */
 export function ProfileCard() {
@@ -26,7 +25,7 @@ export function ProfileCard() {
         </div>
         <div className="mt-2 flex flex-col gap-2">
           {PROFILE.links.map((link, i) => {
-            const Icon = LINK_ICONS[i] ?? Github
+            const Icon = link.url.includes('github.com') ? Github : i === 0 ? Linkedin : Palette
             return (
               <a
                 key={link.url}
