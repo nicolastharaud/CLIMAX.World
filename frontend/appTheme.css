@@ -1,0 +1,141 @@
+﻿/* Climax World — brand theme overrides.
+   Palette (by priority): #000080, #3A86FF, #00E9FF, #FFB703, #FB8500.
+   All text stays pure black (light) or pure white (dark). */
+
+:root {
+  --brand-navy: #000080;
+  --brand-blue: #3a86ff;
+  --brand-cyan: #00e9ff;
+  --brand-gold: #ffb703;
+  --brand-orange: #fb8500;
+}
+
+/* Light mode — white background, black text */
+:root:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  --primary: 224 100% 25%; /* #000080 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 0%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 14%;
+  --body-foreground: 0 0% 0%;
+  --accent: 224 100% 25%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 15 68.6% 56.3%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 217 100% 62%; /* #3A86FF */
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --chart-1: 224 100% 25%;
+  --chart-2: 217 100% 62%;
+  --chart-3: 187 100% 50%;
+  --chart-4: 41 100% 51%;
+  --chart-5: 29 100% 49%;
+}
+
+/* Dark mode — near-black background, white text */
+:root.dark {
+  --background: 220 30% 4%;
+  --foreground: 0 0% 100%;
+  --card: 220 25% 7%;
+  --card-foreground: 0 0% 100%;
+  --popover: 220 25% 8%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 217 100% 62%; /* #3A86FF */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 20% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 220 20% 12%;
+  --muted-foreground: 0 0% 93%;
+  --body-foreground: 0 0% 100%;
+  --accent: 217 100% 62%;
+  --accent-foreground: 0 0% 0%;
+  --destructive: 15 68.6% 56.3%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 187 100% 50%; /* #00E9FF */
+  --border: 220 15% 18%;
+  --input: 220 15% 18%;
+  --chart-1: 224 100% 25%;
+  --chart-2: 217 100% 62%;
+  --chart-3: 187 100% 50%;
+  --chart-4: 41 100% 51%;
+  --chart-5: 29 100% 49%;
+}
+
+/* Navy hero band usable in both modes — text on it is always white */
+.bg-brand-navy {
+  background-color: var(--brand-navy);
+}
+
+/* Fine grid texture for hero sections (for dark backgrounds) */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Fine grid texture for light hero backgrounds */
+.hero-grid--onlight {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Drifting bubbles: blurred, free-floating, crossing the whole hero band */
+.hero-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+@keyframes bubble-path-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(28vw, 18vh) scale(1.18); }
+  45% { transform: translate(55vw, -8vh) scale(0.88); }
+  70% { transform: translate(38vw, 34vh) scale(1.1); }
+  90% { transform: translate(-6vw, 10vh) scale(0.96); }
+}
+
+@keyframes bubble-path-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(-30vw, 22vh) scale(1.22); }
+  60% { transform: translate(-12vw, 48vh) scale(0.9); }
+  80% { transform: translate(18vw, 20vh) scale(1.08); }
+}
+
+@keyframes bubble-path-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(18vw, -20vh) scale(0.92); }
+  50% { transform: translate(42vw, 8vh) scale(1.25); }
+  75% { transform: translate(8vw, 30vh) scale(0.85); }
+}
+
+@keyframes bubble-path-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35% { transform: translate(-22vw, -18vh) scale(1.15); }
+  65% { transform: translate(10vw, -32vh) scale(0.9); }
+  85% { transform: translate(30vw, 6vh) scale(1.05); }
+}
+
+.hero-bubble--1 { animation: bubble-path-1 26s ease-in-out infinite; }
+.hero-bubble--2 { animation: bubble-path-2 32s ease-in-out -9s infinite; }
+.hero-bubble--3 { animation: bubble-path-3 24s ease-in-out -14s infinite; }
+.hero-bubble--4 { animation: bubble-path-4 36s ease-in-out -5s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubble--1,
+  .hero-bubble--2,
+  .hero-bubble--3,
+  .hero-bubble--4 {
+    animation: none;
+  }
+}

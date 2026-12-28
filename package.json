@@ -1,0 +1,22 @@
+﻿{
+  "private": true,
+  "devDependencies": {
+    "vitest": "4.1.9"
+  },
+  "retool": {
+    "app": {
+      "uuid": "a0f18be4-017b-11f2-b44f-1b827d1b289d",
+      "name": null,
+      "resourceReferencesByFile": {
+        "/backend/contact/sendMessage.ts": [
+          {
+            "name": "retool_email",
+            "displayName": "retool_email",
+            "type": "retoolEmail"
+          }
+        ],
+        "/backend/user.d.ts": []
+      }
+    }
+  }
+}
