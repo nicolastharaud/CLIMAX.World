@@ -37,7 +37,7 @@ export const PROFILE = {
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nicolas-tharaud-1313ty13/' },
     { label: 'Nicopal', url: 'https://pypi.org/project/nicopal/' },
-    { label: 'CLIMAX World', url: 'https://climax-world.webflow.io' },
+    { label: 'nicolastharaud', url: 'https://github.com/nicolastharaud' },
   ] as LinkRef[],
 }
 
